@@ -164,5 +164,9 @@ cython_debug/
 # ignore .DS_Store
 .DS_Store
 
-
+# 데이터 숨김
 NIKL_AU_2023_COMPETITION_v1.0/
+best_model/
+model/
+prediction/
+wandb/

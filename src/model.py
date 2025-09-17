@@ -1,6 +1,6 @@
 import pytorch_lightning as pl
 import torch
-from src.utils import compute_metrics
+from utils import compute_metrics
 from data import prepare_dataset
 
 from transformers import (
@@ -18,7 +18,7 @@ def load_tokenizer_and_model_for_train(args):
     # load model and tokenizer
     MODEL_NAME = args.model_name
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-
+    
     # setting model hyperparameter
     model_config = AutoConfig.from_pretrained(MODEL_NAME)
     model_config.num_labels = 2
@@ -29,6 +29,7 @@ def load_tokenizer_and_model_for_train(args):
     )
     print("--- Modeling Done ---")
     return tokenizer, model
+
 
 def load_model_for_inference(model_name,model_dir):
     """추론(infer)에 필요한 모델과 토크나이저 load """
@@ -61,7 +62,7 @@ def load_trainer_for_train(args, model, hate_train_dataset, hate_valid_dataset):
         # `steps`: Evaluate every `eval_steps`.
         # `epoch`: Evaluate every end of epoch.
         eval_steps=args.eval_step,  # evaluation step.
-        load_best_model_at_end=True,
+        load_best_model_at_end=True, # True로 설정하면 훈련이 끝났을 때 가장 성능이 좋은 모델을 로드
         report_to="wandb",  # W&B 로깅 활성화
         run_name=args.run_name,  # run_name 지정
     )

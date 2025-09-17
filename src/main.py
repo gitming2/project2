@@ -11,7 +11,7 @@ def parse_args():
     parser.add_argument(
         "--dataset_dir",
         type=str,
-        default="./NIKL_AU_2023_COMPETITION_v1.0",
+        default="/home/ghkfkd64a/project2/NIKL_AU_2023_COMPETITION_v1.0",
         help="데이터셋 디렉토리 경로",
     )
     parser.add_argument(
@@ -27,7 +27,7 @@ def parse_args():
         help='모델 이름 (예: "klue/bert-base", "monologg/koelectra-base-finetuned-nsmc")',
     )
     parser.add_argument(
-        "--save_path", type=str, default="./model", help="모델 저장 경로"
+        "--save_path", type=str, default="/home/ghkfkd64a/project2/src/model", help="모델 저장 경로"
     )
     parser.add_argument(
         "--save_step", type=int, default=200, help="모델을 저장할 스텝 간격"
@@ -81,10 +81,10 @@ def parse_args():
 if __name__ == "__main__":
     os.environ["TOKENIZERS_PARALLELISM"] = "false"  # tokenizer 사용 시 warning 방지
     args = parse_args()
-    wandb.init(project="ssac", name=args.run_name)  # 프로젝트 이름 설정
+    wandb.init(project="project2", name=args.run_name)  # 프로젝트 이름 설정
     train(args)
 
-# .sh 
+# .sh # 자동으로 돌려놓고 싶을 때 shell script로
 # python main.py --run_name "ssac-bert" --lr 5e-4
 # python main.py --run_name "ssac-bert" --lr 5e-3
 # python main.py --model_name klue/roberta-large

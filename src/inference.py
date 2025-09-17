@@ -36,7 +36,7 @@ def infer_and_eval(model_name,model_dir):
     model.to(device)
 
     # set data
-    _,_, hate_test_dataset, test_dataset = prepare_dataset("./NIKL_AU_2023_COMPETITION_v1.0",tokenizer,256)
+    _,_, hate_test_dataset, test_dataset = prepare_dataset("/home/ghkfkd64a/project2/NIKL_AU_2023_COMPETITION_v1.0",tokenizer,256)
 
     # predict answer
     pred_answer = inference(model, hate_test_dataset, device)  # model에서 class 추론
