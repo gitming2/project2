@@ -19,7 +19,7 @@ def load_tokenizer_and_model_for_train(args):
     MODEL_NAME = args.model_name
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
     
-    # 비식별화된 토큰 추가
+    # 비식별화된 단어 토큰으로 추가
     new_tokens = ['&name&', '&location&', '&affiliation&', '&company&', '&brand&', '&art&', '&other&', '&nama&', '&affifiation&', '&name', '&online-account&', '&compnay&', '&anme&', '& name&', '&address&', '&tel-num&', '&naem&']
     tokenizer.add_tokens(new_tokens)
     
@@ -48,6 +48,13 @@ def load_model_for_inference(model_name,model_dir):
     # load tokenizer
     Tokenizer_NAME = model_name
     tokenizer = AutoTokenizer.from_pretrained(Tokenizer_NAME)
+    
+    # 비식별화된 단어 토큰으로 추가
+    new_tokens = ['&name&', '&location&', '&affiliation&', '&company&', '&brand&', '&art&', '&other&', '&nama&', '&affifiation&', '&name', '&online-account&', '&compnay&', '&anme&', '& name&', '&address&', '&tel-num&', '&naem&']
+    tokenizer.add_tokens(new_tokens)
+    
+    print("토큰 추가 확인2:", tokenizer.convert_tokens_to_ids(new_tokens)) # 토큰이 잘 추가되었는지 확인
+    print("늘어난 토큰 크기2:", len(tokenizer)) # 토큰 크기 늘어난 것 확인
 
     ## load my model
     model = AutoModelForSequenceClassification.from_pretrained(model_dir)

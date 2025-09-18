@@ -62,9 +62,9 @@ def infer_and_eval(model_name,model_dir):
     print("--- Save result ---")
     return output
 
+    
 if __name__ == "__main__":
     model_name = "klue/bert-base"
     model_dir = "./best_model"
 
     infer_and_eval(model_name,model_dir)
-    
